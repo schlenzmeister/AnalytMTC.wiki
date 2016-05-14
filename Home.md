@@ -33,7 +33,7 @@ Set a flow of 325 ml/min
 
 
 `
-fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)`
+fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)
 fc500.startCommunication()
 
 setFlow(flow=250)
