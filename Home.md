@@ -31,13 +31,9 @@ Set a flow of 325 ml/min
 
 ### Example
 
+    fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)
+    fc500.startCommunication()
+    setFlow(flow=250)
+    fc500.startCommunication()
 
-`
-fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)
-fc500.startCommunication()
-
-setFlow(flow=250)
-
-fc500.startCommunication()
-`
 
