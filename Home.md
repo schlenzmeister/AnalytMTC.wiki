@@ -1,8 +1,8 @@
 # AnalytMTC Python Bindings
 
-Here you can find quick & dirty Python (3.7.x) bindings for flow meter and flow controler from Analyt-MTC. It is important that the look like the controler from Alicat (https://github.com/numat/alicat) but the bindings will not work for AnalytMTC!
+Here you can find quick & dirty Python (3.7.x) bindings for flow meter and flow controller from Analyt-MTC. It is important that they look like the controller from Alicat (https://github.com/numat/alicat) but the bindings will not work for Analyt-MTC!!!
 
-I just started using my own bindings and this repository will be updated soon. 
+I just started using my own bindings and this repository will be updated soon ... It's included into some of my projects for my PhD thesis.
 
 ## How to use
 
