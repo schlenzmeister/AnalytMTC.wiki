@@ -27,5 +27,17 @@ To stop the communication e.g. in case of exceptions use this:
 `fc500.startCommunication()`
 
 Set a flow of 325 ml/min
-`def setFlow(flow=250):`
+`fc500.setFlow(flow=250)`
+
+### Example
+
+
+`
+fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)`
+fc500.startCommunication()
+
+setFlow(flow=250)
+
+fc500.startCommunication()
+`
 
