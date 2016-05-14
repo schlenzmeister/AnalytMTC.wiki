@@ -6,25 +6,25 @@ I just started using my own bindings and this repository will be updated soon.
 
 ## How to use
 
-Import my module "AnalytMTC" to your project.
+Clone from GitHub:
+    git clone https://github.com/schlenzmeister/AnalytMTC.wiki.git
 
-`import AnalytMTC as mtc`
+Import my module "AnalytMTC" to your project.
+    import AnalytMTC as mtc
 
 Create a minimal instance with
-
-`fc = mtc.AnalytMTC()`
+    fc = mtc.AnalytMTC()
 
 In this case "/dev/ttyUSB0" is used for serial communication. You can use a USB->Serial converter but keep in mind that you might change the serial port ("/dev/ttyUSB1", "/dev/ttyUSB2", ...). 
 
 It is better to use more paramters. For example I use this for a 500 ml/min flow controller with the ID "A":
-
-`fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)`
+    fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)
 
 You need to start the comunication now:
-`fc500.startCommunication()`
+     fc500.startCommunication()
 
 To stop the communication e.g. in case of exceptions use this:
-`fc500.stopCommunication()`
+    fc500.stopCommunication()
 
 
 ### Example to set flow to 250 ml/min
