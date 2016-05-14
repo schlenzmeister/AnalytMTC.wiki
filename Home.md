@@ -24,16 +24,42 @@ You need to start the comunication now:
 `fc500.startCommunication()`
 
 To stop the communication e.g. in case of exceptions use this:
-`fc500.startCommunication()`
+`fc500.stopCommunication()`
 
-Set a flow of 325 ml/min
-`fc500.setFlow(flow=250)`
 
-### Example
+### Example to set flow to 250 ml/min
 
     fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)
     fc500.startCommunication()
     setFlow(flow=250)
     fc500.startCommunication()
 
+### Example to receive data
 
+    fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)
+    fc500.startCommunication()
+
+    print(getAirPressure())
+    print(getTemperature())
+    print(getGas())
+    print(getCurrentFlow())
+    print(getTargetFlow())
+
+    fc500.stopCommunication()
+
+## Gas mixtures
+
+You can use multiple flow controllers to create a gas mixture. Therefore you need (at least) two controllers (A 100 ml/min and a 500 ml/min):
+
+    fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)
+    fc500.startCommunication()
+    fc100 = mtc.AnalytMTC(unitid=B, maxflow=100)
+    fc100.startCommunication()
+
+    mfc = mtc.MultiAnalytMTC(fc500, fc100)
+
+You can now set a total flow and a ratio for the mixture. This will create a total flow of 80 ml/min with a ratio of 60/40:
+
+    mfc.setSplittedFlow(80, 60)
+
+This yields 48 ml/min from controller A and 32 ml/min from controller B.
