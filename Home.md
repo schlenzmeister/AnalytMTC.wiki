@@ -18,7 +18,7 @@ Create a minimal instance with
 In this case "/dev/ttyUSB0" is used for serial communication. You can use a USB->Serial converter but keep in mind that you might change the serial port ("/dev/ttyUSB1", "/dev/ttyUSB2", ...). 
 
 It is better to use more paramters. For example I use this for a 500 ml/min flow controller with the ID "A":
-    `fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)`
+    `fc500 = mtc.AnalytMTC(unitid='A', maxflow=500)`
 
 You need to start the comunication now:
      `fc500.startCommunication()`
@@ -29,14 +29,14 @@ To stop the communication e.g. in case of exceptions use this:
 
 ### Example to set flow to 250 ml/min
 
-    fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)
+    fc500 = mtc.AnalytMTC(unitid='A', maxflow=500)
     fc500.startCommunication()
     setFlow(flow=250)
     fc500.stopCommunication()
 
 ### Example to receive data
 
-    fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)
+    fc500 = mtc.AnalytMTC(unitid='A', maxflow=500)
     fc500.startCommunication()
 
     print(getAirPressure())
@@ -51,9 +51,9 @@ To stop the communication e.g. in case of exceptions use this:
 
 You can use multiple flow controllers to create a gas mixture. Therefore you need (at least) two controllers (A 100 ml/min and a 500 ml/min):
 
-    fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)
+    fc500 = mtc.AnalytMTC(unitid='A', maxflow=500)
     fc500.startCommunication()
-    fc100 = mtc.AnalytMTC(unitid=B, maxflow=100)
+    fc100 = mtc.AnalytMTC(unitid='B', maxflow=100)
     fc100.startCommunication()
 
     mfc = mtc.MultiAnalytMTC(fc500, fc100)
