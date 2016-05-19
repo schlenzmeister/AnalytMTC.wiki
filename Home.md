@@ -7,7 +7,7 @@ I just started using my own bindings and this repository will be updated soon ..
 ## How to use
 
 Clone from GitHub:
-    `git clone https://github.com/schlenzmeister/AnalytMTC.wiki.git`
+    `git clone https://github.com/schlenzmeister/AnalytMTC.git`
 
 Import my module "AnalytMTC" to your project.
     `import AnalytMTC as mtc`
@@ -32,7 +32,7 @@ To stop the communication e.g. in case of exceptions use this:
     fc500 = mtc.AnalytMTC(unitid=A, maxflow=500)
     fc500.startCommunication()
     setFlow(flow=250)
-    fc500.startCommunication()
+    fc500.stopCommunication()
 
 ### Example to receive data
 
