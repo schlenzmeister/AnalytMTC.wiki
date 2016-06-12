@@ -31,7 +31,7 @@ To stop the communication e.g. in case of exceptions use this:
 
     fc500 = mtc.AnalytMTC(unitid='A', maxflow=500)
     fc500.startCommunication()
-    setFlow(flow=250)
+    fc500.setFlow(flow=250)
     fc500.stopCommunication()
 
 ### Example to receive data
@@ -39,11 +39,11 @@ To stop the communication e.g. in case of exceptions use this:
     fc500 = mtc.AnalytMTC(unitid='A', maxflow=500)
     fc500.startCommunication()
 
-    print(getAirPressure())
-    print(getTemperature())
-    print(getGas())
-    print(getCurrentFlow())
-    print(getTargetFlow())
+    print(fc500.getAirPressure())
+    print(fc500.getTemperature())
+    print(fc500.getGas())
+    print(fc500.getCurrentFlow())
+    print(fc500.getTargetFlow())
 
     fc500.stopCommunication()
 
